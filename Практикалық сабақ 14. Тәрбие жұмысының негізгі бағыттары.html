@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="kk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Практикалық сабақ 14. Тәрбие жұмысының негізгі бағыттары</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{--bg:#050508;--navy:#0a1033;--vio:#8a2be2;--cy:#00e5ff;--tx:#e8eaf2;--mu:#b4b9cc;--hf:'Space Grotesk','Inter',system-ui,sans-serif;--bf:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--tx);font:17px/1.55 var(--bf);overflow:hidden}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main{position:relative;z-index:1;height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+section{min-height:100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:56px 76px 48px 28px;max-width:1040px;margin:0 auto}
+h1,h2{font:700 clamp(1.5rem,3.6vw,2.6rem)/1.15 var(--hf);letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,5vw,3.6rem)}
+p{max-width:68ch}
+.mu{color:var(--cy);font:600 .95rem var(--hf);letter-spacing:.08em;text-transform:uppercase}
+ul{list-style:none;padding:0;max-width:74ch;display:grid;gap:7px}
+li{position:relative;padding-left:22px}
+li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.fact{border-left:3px solid var(--cy);padding:6px 14px;color:var(--cy);font:600 1rem/1.45 var(--bf);max-width:70ch;background:rgba(0,229,255,.06);border-radius:0 8px 8px 0}
+.warn{border:1px solid var(--vio);background:rgba(10,16,51,.75);padding:9px 14px;border-radius:8px;font-size:.88rem;color:var(--mu);max-width:74ch}
+button{font:600 .95rem var(--bf);color:var(--tx);background:rgba(10,16,51,.8);border:1px solid var(--cy);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer;transition:.2s}
+button:hover{background:var(--cy);color:#050508}button.on{background:var(--vio);border-color:var(--vio);color:#fff}
+button:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.card{background:rgba(10,16,51,.85);border:1px solid rgba(138,43,226,.6);border-radius:10px;padding:14px;max-width:74ch;display:grid;gap:8px}
+.card h3{font:700 1.2rem var(--hf);color:var(--cy)}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;font-size:.92rem;background:rgba(10,16,51,.8);min-width:520px}
+th,td{border:1px solid rgba(138,43,226,.55);padding:7px 11px;text-align:left;vertical-align:top}
+th{color:var(--cy);font-family:var(--hf)}
+#nav{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:6px;align-items:center}
+#nav .d{width:13px;height:13px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--cy);background:transparent;position:relative}
+#nav .d::after{content:"";position:absolute;inset:-6px}
+#nav .d.a{background:var(--cy);box-shadow:0 0 10px var(--cy)}
+#nav .b{width:36px;min-height:36px;padding:0;border-radius:50%}
+#fs{position:fixed;right:12px;top:8px;z-index:6;width:38px;min-height:38px;padding:0;border-radius:50%}
+#num{position:fixed;left:16px;top:12px;z-index:5;font:700 .95rem var(--hf);color:var(--mu)}
+#pr{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--vio),var(--cy));z-index:6;transition:width .5s}
+@media(max-width:600px){html,body{font-size:16px}section{padding:52px 50px 44px 16px}}
+@media(max-height:560px){#nav{gap:2px}#nav .b{width:30px;min-height:30px}}
+@media(prefers-reduced-motion:reduce){main{scroll-behavior:auto}*{transition:none!important}}
+#tm{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:6;min-height:36px;padding:4px 16px;font-family:var(--hf)}
+#hint{position:fixed;left:16px;top:34px;z-index:5;font-size:.78rem;color:var(--mu)}
+#nb{position:fixed;left:12px;bottom:12px;z-index:9;min-height:38px;padding:4px 14px}
+#sp{position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(10,16,51,.96);border-top:1px solid var(--vio);padding:14px 70px 14px 150px;font-size:.98rem;display:none;max-height:38vh;overflow:auto}
+#sp.show{display:block}
+@media(max-width:600px){#sp{padding:14px 56px 60px 16px}#hint{display:none}}
+</style></head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div id="pr"></div><div id="num"></div>
+<button id="fs" aria-label="Толық экран" title="Толық экран (F)">⛶</button>
+<nav id="nav" aria-label="Слайдтар"></nav>
+<button id="tm" aria-label="Таймер">▶ 7:00</button><div id="hint"></div><button id="nb" title="Баяндама мәтіні (N)">Баяндама</button><div id="sp" aria-live="polite"></div>
+<main id="m"></main>
+<script>
+const D=[{"k": "Практикалық сабақ 14", "t": "Студенттермен жүргізілетін тәрбие жұмысының негізгі бағыттары", "p": "Жоспар:", "l": ["1.1 Жоғары мектепте тәрбие жұмысын ұйымдастыру", "1.2 Тәлімгердің жұмыс мазмұны", "1.3 Қазақстанда студент жастарды тәрбиелеу"], "s": 15, "v": "Армысыздар! Бүгін студенттермен жүргізілетін тәрбие жұмысының негізгі бағыттары туралы айтамын. Жоспар үш сұрақтан тұрады: ұйымдастыру, тәлімгердің жұмысы және Қазақстандағы жастар тәрбиесі."}, {"t": "Сабақтың мақсаты мен күтілетін нәтиже", "p": "Мақсаты — студенттермен жүргізілетін тәрбие жұмысының мазмұнын, бағыттарын және ұйымдастыру жолдарын меңгеру.", "l": ["Тәрбие жұмысының ұғымы мен міндеттерін түсіндіру", "Жоғары мектептегі тәрбие жұмысының құрылымын сипаттау", "Тәлімгердің негізгі функцияларын ажырату", "Қазақстандағы жастар тәрбиесінің бағыттарын атап, мысал келтіру"], "ex": "Мысал: сабақ соңында сіз өз тобыңызға арналған бір тәрбиелік іс-шараның атауын, бағытын және мақсатын ұсына аласыз.", "s": 30, "v": "Сабақтың мақсаты — тәрбие жұмысының мазмұнын, бағыттарын және ұйымдастыру жолдарын меңгеру. Сабақ соңында әрқайсымыз өз тобымызға арналған бір іс-шараның атауын, бағытын және мақсатын ұсына аламыз."}, {"t": "Тәрбие жұмысы — оқу үдерісінің ажырамас бөлігі", "p": "Тәрбие жұмысы — студенттің тұлға ретінде қалыптасуына, құндылықтарын, мінез-құлық мәдениетін және азаматтық ұстанымын дамытуға бағытталған жоспарлы, мақсатты педагогикалық қызмет.", "l": ["Оқыту — білім, білік және дағды береді", "Тәрбие — құндылық, қарым-қатынас және жауапкершілік қалыптастырады", "Дамыту — ойлау, шығармашылық және өзін-өзі басқару қабілетін арттырады"], "ex": "Мысал: студент топтық жобада мерзімді сақтап, серіктесінің пікірін тыңдаса — бұл сабақ барысындағы тәрбиенің нақты көрінісі.", "s": 35, "v": "Тәрбие — оқу үдерісінен бөлек емес. Оқыту білім береді, тәрбие құндылық пен жауапкершілік қалыптастырады, дамыту ойлау қабілетін арттырады. Мысалы, студент топтық жобада мерзімді сақтап, серіктесін тыңдаса — бұл тәрбиенің нақты көрінісі."}, {"t": "1.1 Тәрбие жұмысын ұйымдастырудың негізгі принциптері", "l": ["<b>Тұлғаға бағыттылық</b> — әр студенттің қызығушылығы мен мүмкіндігі ескеріледі", "<b>Жүйелілік</b> — іс-шаралар жылдық жоспарға сай, үзбей жүргізіледі", "<b>Белсенділік</b> — студент қатысушы ғана емес, ұйымдастырушы да болады", "<b>Құндылықтар бірлігі</b> — ұлттық және жалпыадамзаттық құндылықтар үйлесімде беріледі"], "ex": "Мысал: «Мәдениет апталығын» оқытушы емес, студенттік кеңес жоспарлап өткізсе, белсенділік принципі іске асады.", "s": 35, "v": "Бірінші сұрақ — ұйымдастыру принциптері: тұлғаға бағыттылық, жүйелілік, белсенділік, құндылықтар бірлігі және ынтымақтастық. Мысалы, мәдениет апталығын студенттік кеңес өзі жоспарлап өткізсе, белсенділік принципі іске асады."}, {"t": "1.1 Ұйымдастыру құрылымы мен жұмыс кезеңдері", "p": "Университетте тәрбие жұмысы бірнеше деңгейде жүреді, әр деңгейдің өз жауапкершілігі бар.", "l": ["<b>Университет:</b> тәрбие жұмысы жөніндегі проректор, тәрбие бөлімі", "<b>Факультет:</b> декан орынбасары, студенттік кеңес", "<b>Топ:</b> куратор (тәлімгер), топ старостасы", "<b>Студент:</b> өзін-өзі басқару, үйірмелер, волонтерлік"], "ex": "Мысал: топта сабақтан қалу көбейсе, куратор себебін талдайды, жеке әңгіме жоспарлайды, әңгіме өткізеді және келесі айда нәтижені тексереді.", "s": 35, "v": "Тәрбие университет, факультет, топ және студент деңгейінде жүреді. Жұмыс төрт кезеңнен тұрады: талдау, жоспарлау, іске асыру, бағалау. Мысалы, сабақтан қалу көбейсе, куратор себебін талдап, жеке әңгіме өткізіп, нәтижені тексереді."}, {"t": "1.2 Тәлімгердің жұмыс мазмұны: ол кім?", "p": "Тәлімгер (куратор) — студенттер тобына бекітілген, олардың бейімделуіне, оқуына және әлеуметтік-тұлғалық дамуына көмектесетін оқытушы. Ол деканат пен студент арасындағы байланыстырушы.", "l": ["Бірінші курс студентіне жаңа ортаға бейімделуге көмектеседі", "Оқу үлгерімі мен сабаққа қатысуын қадағалайды", "Қиын жағдайда кеңес беріп, қолдау көрсетеді", "Топтың тәрбиелік іс-шараларын жоспарлайды"], "ex": "Мысал: жатақханаға жаңа көшкен студентке куратор ішкі тәртіппен таныстырып, қажетті байланыс телефондарын береді.", "s": 35, "v": "Екінші сұрақ — тәлімгер. Ол — топқа бекітілген оқытушы, деканат пен студент арасындағы байланыстырушы. Ол бейімделуге көмектеседі, үлгерімді қадағалайды, қолдау көрсетеді. Мысалы, жатақханаға көшкен студентке ережелерді түсіндіреді."}, {"t": "1.2 Тәлімгердің негізгі функциялары", "l": ["<b>Диагностикалық</b> — студенттердің қызығушылығы мен мәселесін анықтау", "<b>Ұйымдастырушылық</b> — іс-шаралар мен топ өмірін ұйымдастыру", "<b>Коммуникативті</b> — студент, ата-ана, деканат арасындағы байланыс", "<b>Қолдау көрсету</b> — әлеуметтік-психологиялық көмек, қиындықта жанында болу"], "ex": "Мысал: диагностика — «Топта өзіңізді қалай сезінесіз?» деген 3 сұрақтан тұратын анонимді сауалнама.", "s": 35, "v": "Тәлімгердің функциялары: диагностикалық, ұйымдастырушылық, коммуникативті, қолдау көрсету және бағалау. Мысалы, диагностика ретінде «Топта өзіңізді қалай сезінесіз?» деген үш сұрақтан тұратын анонимді сауалнама жүргізуге болады."}, {"t": "1.2 Тәлімгердің жұмыс түрлері мен құжаттары", "p": "Тәлімгер жұмысы әртүрлі форматта жүреді. Құжаттар тізімі университеттің талабына байланысты нақтыланады.", "l": ["Кураторлық сағат — топпен жүйелі кездесу", "Жеке әңгіме — студенттің жеке мәселесі бойынша", "Ашық іс-шара — факультет немесе топ деңгейінде", "Ата-аналармен байланыс — қажет болғанда"], "ex": "Мысал: кураторлық сағат «Академиялық адалдық: көшіруге жол жоқ» — 30 минут әңгіме және 10 минут жағдаяттық тапсырма.", "s": 30, "v": "Тәлімгер жұмысы кураторлық сағат, жеке әңгіме және ашық іс-шара арқылы жүреді. Мысалы, «Академиялық адалдық» тақырыбында 30 минут әңгіме және 10 минут жағдаяттық тапсырма өткізуге болады."}, {"t": "1.3 Қазақстанда студент жастарды тәрбиелеудің негізі", "p": "Тәрбие жұмысы мемлекеттік саясат пен нормативтік құжаттарға сүйенеді.", "l": ["«Білім туралы» ҚР Заңы — тәрбие білім берудің құрамдас бөлігі", "«Мемлекеттік жастар саясаты туралы» ҚР Заңы (2015)", "«Рухани жаңғыру» бағдарламасы (2017) — ұлттық сананы жаңғырту", "Университеттің тәрбие жұмысы тұжырымдамасы мен жылдық жоспары"], "ex": "Мысал: «Туған жер» бағытымен студент топтары өз өңірінің танымал адамдары туралы шағын жоба дайындайды.", "s": 35, "v": "Үшінші сұрақ — Қазақстандағы жастар тәрбиесінің негізі: «Білім туралы» заң, «Мемлекеттік жастар саясаты туралы» заң және «Рухани жаңғыру» бағдарламасы. Мысалы, «Туған жер» бағытында студенттер өз өңірінің танымал адамдары туралы жоба жасайды."}, {"t": "1.3 Студент тәрбиесінің негізгі бағыттары", "p": "Бағытты таңдаңыз — әрқайсысында қысқаша түсінік және мысал бар.", "tabs": [["Азаматтық-патриоттық", "Отанға, мемлекеттік рәміздер мен тілге құрмет, азаматтық жауапкершілікті қалыптастыру.", "Мысал: Тәуелсіздік күніне арналған студенттік жиын немесе мемлекеттік рәміздер бойынша викторина."], ["Рухани-адамгершілік", "Адалдық, ізгілік, ата-ана мен үлкенді сыйлау, ұлттық салт-дәстүрді бағалау.", "Мысал: «Дәстүр мен заман» атты дөңгелек үстел."], ["Интеллектуалдық", "Ғылыми ізденіс, сыни ойлау және академиялық адалдықты дамыту.", "Мысал: ғылыми үйірме, пәндік олимпиада, студенттік конференция."], ["Экологиялық", "Табиғатқа және ортаға ұқыпты қарау мәдениеті.", "Мысал: «Таза кампус» — қоқыс сұрыптау және аумақты тазалау акциясы."]], "s": 50, "v": "Негізгі бағыттар: азаматтық-патриоттық, рухани-адамгершілік, интеллектуалдық және экологиялық. Әрқайсысына мысал: Тәуелсіздік күніне арналған жиын, дөңгелек үстел, ғылыми үйірме және «Таза кампус» акциясы. Осылайша бағыт нақты іс-шарамен жүзеге асады."}, {"t": "Студенттік өзін-өзі басқару және волонтерлік", "p": "Студенттік өзін-өзі басқару — студенттердің өздері шешім қабылдап, іс-шара ұйымдастыруы. Бұл жауапкершілік пен көшбасшылықты дамытады.", "l": ["Студенттік кеңес — студенттердің мүддесін білдіреді", "Волонтерлік — қоғамға пайдалы ерікті қызмет", "Үйірмелер мен клубтар — қызығушылық бойынша бірлестік"], "ex": "Мысал: студенттер жаңа келген бірінші курстарға «Менің алғашқы апта» нұсқаулығын жасап, кампусты көрсетеді.", "s": 30, "v": "Студенттік өзін-өзі басқару — студенттердің өздері шешім қабылдап, іс-шара ұйымдастыруы. Бұл жауапкершілік пен көшбасшылықты дамытады. Мысалы, студенттер бірінші курстарға кампусты көрсетіп, нұсқаулық жасайды."}, {"t": "Тәрбие нәтижесін қалай бағалаймыз?", "p": "Тәрбие нәтижесі бірден көрінбейді, сондықтан бірнеше көрсеткіш бірге қолданылады.", "l": ["Бақылау — студенттің қарым-қатынасы мен мінез-құлқындағы өзгеріс", "Сауалнама — іс-шараға қанағаттану және пайдалылық деңгейі", "Портфолио — қатысқан іс-шаралар, марапаттар, жобалар", "Рефлексия — студенттің өз пікірі мен қорытындысы"], "ex": "Мысал: «Іс-шара маған пайдалы болды» деген сұраққа 1–5 шкаласымен жауап; орташа балл 4-тен төмен болса, формат қайта қаралады.", "s": 30, "v": "Тәрбие нәтижесі бірден көрінбейді, сондықтан бақылау, сауалнама, портфолио және рефлексияны бірге қолданамыз. Мысалы, «Іс-шара пайдалы болды» сұрағына 1–5 балмен жауап алып, төмен болса, форматты өзгертеміз."}, {"t": "Қорытынды және рефлексия", "l": ["Тәрбие жұмысы — оқудан бөлек емес, оның ішіндегі мақсатты қызмет", "Тәлімгер — студенттің жанындағы бағыттаушы және қолдаушы", "Қазақстанда тәрбие бағыттары мемлекеттік саясатқа сүйенеді", "Нәтиже бірнеше әдіспен бағаланады"], "ex": "Тапсырма (5 минут): «Менің тобым үшін бір тәрбиелік іс-шара» — атауын, бағытын және мақсатын жазыңыз.", "s": 25, "v": "Қорытындылай келе: тәрбие — оқудың ішіндегі мақсатты қызмет, тәлімгер — бағыттаушы, ал бағыттар мемлекеттік саясатқа сүйенеді. Назарларыңызға рахмет! Сұрақтарыңызға дайынмын."}];
+const $=s=>document.querySelector(s),M=$('#m'),N=D.length;
+const ul=l=>l?'<ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'';
+M.innerHTML=D.map((s,i)=>{
+ if(s.k)return `<section><div class="mu">${s.k}</div><h1>${s.t}</h1>${s.p?'<p>'+s.p+'</p>':''}${ul(s.l)}<div class="row"><button id="go">Бастау</button></div></section>`;
+ let h=`<section><h2>${s.t}</h2>`;
+ if(s.p)h+=`<p>${s.p}</p>`;
+ h+=ul(s.l);
+ if(s.tabs)h+=`<div class="row" data-tb="${i}">${s.tabs.map((t,j)=>`<button data-j="${j}" class="${j?'':'on'}">${t[0]}</button>`).join('')}</div><div class="card" id="tc${i}" aria-live="polite"></div>`;
+ if(s.tb)h+=`<div class="tw"><table><tr>${s.tb.h.map(x=>'<th>'+x+'</th>').join('')}</tr>${s.tb.r.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</table></div>`;
+ if(s.ex)h+=`<p class="fact">${s.ex}</p>`;
+ if(s.n)h+=`<div class="warn">${s.n}</div>`;
+ return h+'</section>'}).join('');
+const S=[...M.children];
+function showTab(i,j){const t=D[i].tabs[j];$('#tc'+i).innerHTML=`<h3>${t[0]}</h3><p>${t[1]}</p><p class="fact">${t[2]}</p>`}
+D.forEach((s,i)=>s.tabs&&showTab(i,0));
+M.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const r=b.parentNode;r.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');showTab(+r.dataset.tb,+b.dataset.j)});
+let cur=0;
+const nav=$('#nav');
+const mk=(t,l,f,c)=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.setAttribute('aria-label',l);b.onclick=f;nav.append(b);return b};
+const go=i=>{S[Math.max(0,Math.min(N-1,i))].scrollIntoView()};
+mk('▲','Алдыңғы',()=>go(cur-1),'b');
+const dots=S.map((_,i)=>mk('','Слайд '+(i+1),()=>go(i),'d'));
+mk('▼','Келесі',()=>go(cur+1),'b');
+const g=$('#go');if(g)g.onclick=()=>go(1);
+addEventListener('keydown',e=>{if(['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key==='f'||e.key==='F')fs();else if(e.key==='n'||e.key==='N')sp.classList.toggle('show')});
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+$('#fs').onclick=fs;
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){cur=S.indexOf(en.target);
+ dots.forEach((d,i)=>d.classList.toggle('a',i===cur));$('#num').textContent=String(cur+1).padStart(2,'0')+' / '+N;$('#pr').style.width=(cur+1)/N*100+'%';upd()}}),{root:M,threshold:.5});
+S.forEach(s=>io.observe(s));
+const sp=$('#sp');let cum=[],a=0;D.forEach(s=>{a+=s.s;cum.push(a)});
+function fmt(x){const b=Math.abs(x);return(x<0?'+':'')+Math.floor(b/60)+':'+String(b%60).padStart(2,'0')}
+function upd(){$('#hint').textContent='Слайд ~'+fmt(D[cur].s)+' · жалпы '+fmt(cum[cur])+'-ге дейін';sp.textContent=D[cur].v}
+let el=0,run=false,iv;const tmb=$('#tm');
+function rend(){const r=420-el;tmb.textContent=(run?'⏸ ':'▶ ')+fmt(r);tmb.classList.toggle('on',r<0)}
+tmb.onclick=()=>{if(run){clearInterval(iv);run=false}else{iv=setInterval(()=>{el++;rend()},1000);run=true}rend()};
+$('#nb').onclick=()=>sp.classList.toggle('show');
+upd();rend();
+const bg=$('#bg'),bx=bg.getContext('2d');let W,H;
+const P=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),v:.02+Math.random()*.05,r:Math.random()*1.5+.4}));
+function rs(){W=bg.width=innerWidth;H=bg.height=innerHeight}addEventListener('resize',rs);rs();
+function draw(t){const s=t/1000;bx.fillStyle='#050508';bx.fillRect(0,0,W,H);bx.strokeStyle='rgba(138,43,226,.45)';bx.lineWidth=.6;
+ for(let j=0;j<=12;j++){bx.beginPath();for(let i=0;i<=16;i++){const u=i/16,v=j/12,w=Math.sin(Math.hypot(u-.5,v-.5)*9-s*.8)*.012;const x=(u+w)*W,y=(v+w)*H;i?bx.lineTo(x,y):bx.moveTo(x,y)}bx.stroke()}
+ for(let i=0;i<=16;i++){bx.beginPath();for(let j=0;j<=12;j++){const u=i/16,v=j/12,w=Math.sin(Math.hypot(u-.5,v-.5)*9-s*.8)*.012;const x=(u+w)*W,y=(v+w)*H;j?bx.lineTo(x,y):bx.moveTo(x,y)}bx.stroke()}
+ bx.fillStyle='#fff';bx.globalAlpha=.7;for(const p of P){p.y-=p.v*.004;if(p.y<0)p.y=1;bx.beginPath();bx.arc(p.x*W,p.y*H,p.r,0,7);bx.fill()}
+ bx.globalAlpha=1;bx.fillStyle='rgba(5,5,8,.6)';bx.fillRect(0,0,W,H)}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)draw(0);else{const L=t=>{if(!document.hidden)draw(t);requestAnimationFrame(L)};requestAnimationFrame(L)}
+</script></body></html>
