@@ -2,19 +2,44 @@
 <html lang="kk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Басқару психологиясы: тест</title>
+<meta name="claude:search" content="Қазақ тіліндегі басқару психологиясы бойынша тест. Сұрақтарға жауап таңдағанда дұрыс немесе қате екені бірден көрсетіледі, соңында балл мен қате сұрақтар шығады. Викторина, емтихан дайындығы тесті.">
 <style>
-:root{--bg:#eef3f4;--fg:#142b33;--box:#fff;--ac:#17677a;--ok:#cdeed6;--no:#f7d0d0;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#10191d;--fg:#e3eef0;--box:#1a272c;--ac:#6cc3d5;--ok:#1f5132;--no:#6a2b2b;color-scheme:dark}}
-body{margin:0;padding:16px;background:var(--bg);color:var(--fg);font:17px/1.5 system-ui,sans-serif}
+:root{--bg:#e8f1f3;--fg:#142b33;--box:#fff;--ac:#17677a;--ac2:#2fa4b8;--ok:#d3f2dc;--okb:#2e9e57;--no:#fadada;--nob:#d64545;--mut:#5d7881;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1619;--fg:#e3eef0;--box:#18262b;--ac:#6cc3d5;--ac2:#3a8fa0;--ok:#1b4a2f;--okb:#4cc27d;--no:#5a2626;--nob:#ef6b6b;--mut:#8fb0b8;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:linear-gradient(160deg,var(--bg),color-mix(in srgb,var(--ac) 14%,var(--bg)));min-height:100vh;color:var(--fg);font:17px/1.5 system-ui,sans-serif}
 main{max-width:640px;margin:auto}
-h1{font-size:1.3rem;color:var(--ac)}
-progress{width:100%;accent-color:var(--ac)}
-label{display:block;background:var(--box);padding:12px;margin:8px 0;border-radius:8px}
-label.ok{background:var(--ok)}label.no{background:var(--no)}
-button{font:inherit;padding:10px 14px;margin:4px 4px 4px 0;border:1px solid var(--ac);border-radius:8px;background:var(--box);color:var(--fg)}
-.note{border-left:4px solid var(--ac);padding-left:12px}
+h1{font-size:1.35rem;margin:4px 0 14px;color:var(--ac);text-align:center}
+.bar{height:8px;background:color-mix(in srgb,var(--ac) 20%,transparent);border-radius:8px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:8px;transition:width .4s}
+.card{background:var(--box);border-radius:18px;padding:18px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.8rem;color:var(--mut);margin-bottom:10px}
+.meta span{background:color-mix(in srgb,var(--ac) 12%,transparent);padding:2px 10px;border-radius:20px}
+.chip{color:var(--ac);font-weight:600}
+.q{font-size:1.05rem;margin:0 0 14px;line-height:1.45}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--fg);background:var(--box);border:2px solid color-mix(in srgb,var(--ac) 25%,transparent);border-radius:12px;padding:11px 12px;margin:8px 0;cursor:pointer;transition:.15s}
+.opt:not(:disabled):active{transform:scale(.98)}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac);font-size:.9rem}
+.opt:disabled{cursor:default;opacity:1}
+.opt.ok{background:var(--ok);border-color:var(--okb);animation:pop .3s}
+.opt.ok b{background:var(--okb);color:#fff}
+.opt.no{background:var(--no);border-color:var(--nob);animation:shake .35s}
+.opt.no b{background:var(--nob);color:#fff}
+.opt.miss{border-color:var(--okb);border-style:dashed}
+.opt.miss b{background:var(--okb);color:#fff}
+@keyframes pop{50%{transform:scale(1.03)}}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.msg{min-height:1.5em;font-weight:600;margin:10px 0 0}
+.msg.g{color:var(--okb)}.msg.r{color:var(--nob)}.msg.m{color:var(--mut);font-weight:400}
+.note{border-left:4px solid var(--ac);padding:2px 12px;margin-top:10px;font-size:.9rem;color:var(--mut)}
+.nav{display:flex;gap:8px;margin-top:14px}
+button.nb{flex:1;font:inherit;padding:11px;border:0;border-radius:12px;background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac);font-weight:600}
+button.nb.main{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff}
+button.nb:disabled{opacity:.4}
+.res{text-align:center}.res h2{font-size:2rem;color:var(--ac);margin:6px 0}
+.bad{text-align:left;background:var(--no);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -109,30 +134,42 @@ const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)
 const app=document.getElementById("app");
 let Q,i;
 function start(){
-  Q=mix(D).map(([n,q,a])=>{const c=a.split("|");return{n,q,c,o:mix([...c,...mix(W).slice(0,c.length+3-c.length)]),s:[],done:false}});
+  Q=mix(D).map(([n,q,a])=>{const c=a.split("|");return{n,q,c,o:mix([...c,...mix(W).slice(0,3)]),s:[],done:false}});
   i=0;show();
 }
 const right=x=>x.s.length===x.c.length&&x.s.every(v=>x.c.includes(v));
 function show(){
-  const x=Q[i],k=x.c.length;
-  app.innerHTML=`<progress max="${Q.length}" value="${Q.filter(y=>y.done).length}"></progress>
-  <p>${i+1} / ${Q.length} (№${x.n}), жауап саны: ${k}</p><p><b>${x.q}</b></p>
-  ${x.o.map((o,j)=>`<label class="${x.done?(x.c.includes(o)?"ok":x.s.includes(o)?"no":""):""}"><input type="${k>1?"checkbox":"radio"}" name="a" value="${j}" ${x.s.includes(o)?"checked":""} ${x.done?"disabled":""}> ${o}</label>`).join("")}
-  <p id="msg" role="status">${x.done?(right(x)?"Дұрыс":"Қате"):""}</p>
+  const x=Q[i],k=x.c.length,d=Q.filter(y=>y.done).length;
+  const msg=x.done?(right(x)?`<p class="msg g">🎉 Дұрыс!</p>`:`<p class="msg r">❌ Қате. Дұрыс жауап жасыл түспен көрсетілді</p>`):`<p class="msg m">${k>1?`Таңдалды: ${x.s.length} / ${k}`:"Жауапты таңдаңыз"}</p>`;
+  app.innerHTML=`<div class="bar"><i style="width:${d/Q.length*100}%"></i></div>
+  <div class="card"><div class="meta"><span>${i+1} / ${Q.length}</span><span>№${x.n}</span>${k>1?`<span class="chip">${k} жауап таңдаңыз</span>`:""}</div>
+  <h2 class="q">${x.q}</h2>
+  ${x.o.map((o,j)=>{const p=x.s.includes(o),c=x.c.includes(o);
+    const cl=p?(c?"ok":"no"):(x.done&&c?"miss":"");
+    const ic=p?(c?"✓":"✕"):(x.done&&c?"✓":String.fromCharCode(65+j));
+    return `<button class="opt ${cl}" data-j="${j}" ${p||x.done?"disabled":""}><b>${ic}</b><span>${o}</span></button>`}).join("")}
+  ${msg}
   ${x.done&&N[x.n]?`<div class="note"><p>Сенімділік: ${N[x.n][0]}. Барлық мүмкін дұрыс жауаптар: ${N[x.n][1]}.</p><p>Бұл тізім расталған дұрыс жауап емес, оқулықпен тексеріңіз.</p></div>`:""}
-  <button id="back" ${i?"":"disabled"}>Артқа</button><button id="check" ${x.done?"disabled":""}>Тексеру</button><button id="next">${i<Q.length-1?"Келесі":"Нәтиже"}</button><button id="again">Қайта бастау</button>`;
-  app.querySelectorAll("input").forEach(e=>e.onchange=()=>x.s=[...app.querySelectorAll("input:checked")].map(c=>x.o[c.value]));
-  back.onclick=()=>{i--;show()};
-  check.onclick=()=>{if(x.s.length!==k){msg.textContent=`Дәл ${k} жауап таңдаңыз.`;return}x.done=true;show()};
-  next.onclick=()=>{if(i<Q.length-1){i++;show()}else result()};
-  again.onclick=start;
+  <div class="nav"><button class="nb" id="back" ${i?"":"disabled"}>←</button><button class="nb main" id="next">${i<Q.length-1?"Келесі →":"Нәтиже"}</button></div>
+  <div class="nav"><button class="nb" id="again">Қайта бастау</button></div></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    x.s.push(x.o[b.dataset.j]);
+    if(x.s.length===k)x.done=true;
+    show();
+  });
+  document.getElementById("back").onclick=()=>{i--;show()};
+  document.getElementById("next").onclick=()=>{if(i<Q.length-1){i++;show()}else result()};
+  document.getElementById("again").onclick=start;
 }
 function result(){
   const ok=Q.filter(x=>x.done&&right(x)).length,bad=Q.filter(x=>!x.done||!right(x));
-  app.innerHTML=`<h2>Балл: ${ok} / ${Q.length}</h2><h3>Қате не тексерілмеген сұрақтар</h3>
-  ${bad.map(x=>`<p><b>№${x.n}. ${x.q}</b><br>Дұрыс жауап: ${x.c.join("; ")}</p>`).join("")||"<p>Қате жоқ.</p>"}
-  <button id="back">Артқа</button><button id="again">Қайта бастау</button>`;
-  back.onclick=show;again.onclick=start;
+  app.innerHTML=`<div class="card res"><div style="font-size:3rem">${ok/Q.length>=.8?"🏆":ok/Q.length>=.5?"👍":"📚"}</div><h2>${ok} / ${Q.length}</h2>
+  <p>${Math.round(ok/Q.length*100)}%</p>
+  <h3>Қате не тексерілмеген сұрақтар</h3>
+  ${bad.map(x=>`<div class="bad"><b>№${x.n}. ${x.q}</b><br>Дұрыс жауап: ${x.c.join("; ")}</div>`).join("")||"<p>Қате жоқ 🎉</p>"}
+  <div class="nav"><button class="nb" id="back">← Артқа</button><button class="nb main" id="again">Қайта бастау</button></div></div>`;
+  document.getElementById("back").onclick=show;
+  document.getElementById("again").onclick=start;
 }
 start();
 </script>
