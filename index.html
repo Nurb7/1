@@ -17,7 +17,9 @@ body{background:#1c68b8}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:
  linear-gradient(90deg,rgba(255,255,255,.07) 0 3%,transparent 3% 8%,rgba(255,255,255,.07) 8% 11%,transparent 11% 89%,rgba(255,255,255,.07) 89% 92%,transparent 92% 97%,rgba(255,255,255,.07) 97%),
  radial-gradient(ellipse at 50% 85%,#2a7fd4 0,#1c68b8 45%,#124f93 100%)}
-html,body{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior-y:none}
+html,body{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+html{overflow-y:auto;height:auto}
+body{overflow-x:clip;overflow-y:visible;height:auto}
 button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .snow i{will-change:transform;position:absolute;top:-8%;color:#fff;opacity:.28;font-style:normal;animation:fall linear infinite}
