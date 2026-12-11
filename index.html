@@ -4,36 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12467f">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
 <title>Педагогика тесті</title>
 <style>
 :root{--hd:#12467f;--card:#123a66;--card2:#0f3158;--gold:#ffc83d;--ok:#38922b;--okd:#1c6a12;--no:#d33a3a;--nod:#8f1f1f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;color:#fff;font:18px/1.35 "Quicksand","Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{background:
+body{background:#1c68b8}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
  linear-gradient(90deg,rgba(255,255,255,.07) 0 3%,transparent 3% 8%,rgba(255,255,255,.07) 8% 11%,transparent 11% 89%,rgba(255,255,255,.07) 89% 92%,transparent 92% 97%,rgba(255,255,255,.07) 97%),
- radial-gradient(ellipse at 50% 85%,#2a7fd4 0,#1c68b8 45%,#124f93 100%);
- background-attachment:fixed;overflow-x:hidden}
+ radial-gradient(ellipse at 50% 85%,#2a7fd4 0,#1c68b8 45%,#124f93 100%)}
+html,body{overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation;overscroll-behavior-y:none}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.snow i{position:absolute;top:-8%;color:#fff;opacity:.28;font-style:normal;animation:fall linear infinite}
+.snow i{will-change:transform;position:absolute;top:-8%;color:#fff;opacity:.28;font-style:normal;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
-header{position:sticky;top:0;z-index:5;background:var(--hd);padding:calc(10px + env(safe-area-inset-top)) 12px 10px;display:flex;gap:8px;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+header{position:sticky;top:0;z-index:5;background:var(--hd);padding:calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 8px calc(10px + env(safe-area-inset-left));display:flex;gap:8px;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 header .sp{flex:1}
 .ib{width:48px;height:48px;min-height:0;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:1.3rem;padding:0;cursor:pointer}
-.pill{height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:0 14px;font-weight:800;font-size:1.05rem}
-.pill.sc{background:rgba(190,215,235,.85);color:#33506d;min-width:110px}
-.pill.fl{background:#0d2442;gap:8px;min-width:78px}
+.pill{height:48px;white-space:nowrap;flex:0 1 auto;min-width:0;border-radius:12px;display:flex;align-items:center;justify-content:center;padding:0 14px;font-weight:800;font-size:1.05rem}
+.pill.sc{background:rgba(190,215,235,.85);color:#33506d;min-width:84px}
+.pill.fl{background:#0d2442;gap:6px;min-width:66px}
 .fl span.f{font-size:1.5rem;display:inline-block}
 .bump{animation:bump .6s}
 @keyframes bump{30%{transform:scale(1.5) rotate(-10deg)}100%{transform:scale(1)}}
 .prog{height:6px;background:rgba(0,0,0,.25)}.prog i{display:block;height:100%;background:var(--gold);transition:width .4s}
-main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:34px 14px calc(150px + env(safe-area-inset-bottom))}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:34px calc(14px + env(safe-area-inset-right)) calc(150px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
 .qwrap{position:relative;margin-top:22px;animation:slide .35s ease-out}
 @keyframes slide{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
 .cnt{position:absolute;left:50%;top:-24px;transform:translateX(-50%);background:#0b1a2e;border:2px solid #1d3558;border-radius:30px;color:var(--gold);font-weight:800;font-size:1.5rem;padding:4px 22px;z-index:2;white-space:nowrap}
 .qcard{background:linear-gradient(#123e6c,#0f3158);border:2px solid #1d4272;border-radius:18px;padding:34px 18px 22px;text-align:center;font-weight:700;font-size:clamp(1.25rem,5.4vw,1.8rem);line-height:1.3;box-shadow:0 6px 0 rgba(0,0,0,.2);overflow-wrap:anywhere}
 .hint{text-align:center;color:#cfe3ff;font-size:.95rem;margin:12px 0 0}
 .opts{margin-top:22px;display:flex;flex-direction:column;gap:14px}
-.opt{display:block;width:100%;min-height:68px;padding:14px 16px;border:0;border-radius:16px;color:#fff;font:inherit;font-weight:700;font-size:1.1rem;text-align:center;cursor:pointer;background:var(--c);box-shadow:0 7px 0 var(--d);transition:transform .08s,box-shadow .08s,opacity .3s,filter .3s;overflow-wrap:anywhere}
+.opt{display:block;width:100%;min-height:68px;padding:14px 16px;border:0;border-radius:16px;color:#fff;font:inherit;font-weight:700;font-size:clamp(1rem,4.3vw,1.15rem);text-align:center;cursor:pointer;background:var(--c);box-shadow:0 7px 0 var(--d);transition:transform .08s,box-shadow .08s,opacity .3s,filter .3s;overflow-wrap:anywhere}
 .opt:active:not(:disabled){transform:translateY(5px);box-shadow:0 2px 0 var(--d)}
 .opt:disabled{cursor:default}
 .opt.ok{--c:#4cb71f;--d:#1c6a12;animation:pulse .5s}
@@ -43,7 +49,7 @@ main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:34px 14px
 .opt.dim{opacity:.4;filter:saturate(.4)}
 @keyframes pulse{40%{transform:scale(1.04)}}
 @keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
-.banner{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.7rem}
+.banner{position:fixed;left:0;right:0;bottom:0;z-index:8;padding:14px calc(16px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.7rem}
 .banner.g{background:var(--ok)}.banner.b{background:#c23232}
 .banner.fresh{animation:up .35s ease-out}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
@@ -67,6 +73,22 @@ input[type=number]{font:inherit;font-weight:700;width:96px;min-height:46px;paddi
 .row .btn{margin:0}
 .big{font-size:3.4rem;font-weight:900;text-align:center;color:var(--gold)}
 .err{border-top:1px solid #2a5688;padding:12px 0}.err b{display:block}.err .a{color:#8ef06b}.err .w{color:#ff9a9a}
+@media (max-width:360px){
+ html,body{font-size:16px}
+ .ib{width:44px;height:44px;font-size:1.15rem}.pill{height:44px;padding:0 9px;font-size:.95rem}
+ header{gap:6px}.pill.sc{min-width:70px}.pill.fl{min-width:56px}
+ main{padding-top:30px}.cnt{font-size:1.25rem;padding:3px 16px}
+ .qcard{padding:30px 12px 16px}.opt{min-height:60px;padding:12px}
+ .banner{font-size:1.35rem}.banner .t b{font-size:1.6rem}.nx{padding:0 14px}
+ .pts{font-size:3.2rem}}
+@media (min-width:700px){html,body{font-size:20px}main{max-width:720px}}
+@media (max-height:480px) and (orientation:landscape){
+ header{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}
+ .ib,.pill{height:44px}.ib{width:44px}
+ main{padding-top:26px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .qcard{padding:26px 14px 12px;font-size:1.15rem}.opts{gap:10px;margin-top:14px}.opt{min-height:52px;padding:8px 12px;box-shadow:0 5px 0 var(--d)}
+ .banner{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom));font-size:1.3rem}.nx{min-height:44px}
+ .pts{top:50%;font-size:3rem}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -90,7 +112,8 @@ var S = null;
 
 (function snow() {
   var sn = document.getElementById("snow");
-  for (var i = 0; i < 14; i++) {
+  var cnt = (window.innerWidth < 500 || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4)) ? 8 : 14;
+  for (var i = 0; i < cnt; i++) {
     var f = el("i", "", "❄"); f.style.left = (Math.random() * 100) + "%"; f.style.fontSize = (14 + Math.random() * 22) + "px";
     f.style.animationDuration = (9 + Math.random() * 10) + "s"; f.style.animationDelay = (-Math.random() * 15) + "s"; sn.appendChild(f);
   }
