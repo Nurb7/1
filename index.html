@@ -268,5 +268,58 @@ function finish() {
 }
 home();
 </script>
+<script>
+(function () {
+  var d = document, de = d.documentElement;
+  var ENTER = '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>';
+  var EXIT  = '<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>';
+
+  function isFull() { return !!(d.fullscreenElement || d.webkitFullscreenElement); }
+
+  function paint(b) {
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (isFull() ? EXIT : ENTER) + '</svg>';
+    b.setAttribute("aria-label", isFull() ? "Толық экраннан шығу" : "Толық экран");
+  }
+
+  function fail() {
+    alert("Бұл браузерде толық экран қолжетімсіз. Бетті Chrome-да ашып көріңіз.");
+  }
+
+  function toggle() {
+    var fn = isFull()
+      ? (d.exitFullscreen || d.webkitExitFullscreen)
+      : (de.requestFullscreen || de.webkitRequestFullscreen);
+    if (!fn) return fail();
+    var p = fn.call(isFull() ? d : de);
+    if (p && p.catch) p.catch(fail);
+  }
+
+  function add() {
+    if (root.querySelector(".fsb")) return;
+    var b = d.createElement("button");
+    b.type = "button";
+    b.className = "ib fsb";
+    b.style.cssText = "display:flex;align-items:center;justify-content:center;flex:none";
+    b.onclick = toggle;
+    paint(b);
+    var sp = root.querySelector("header .sp");
+    if (sp) {
+      sp.parentNode.insertBefore(b, sp);
+    } else {
+      var m = root.querySelector("main");
+      if (!m) return;
+      b.style.cssText += ";position:fixed;z-index:6;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))";
+      m.style.paddingTop = "calc(70px + env(safe-area-inset-top))";
+      m.appendChild(b);
+    }
+  }
+
+  function sync() { var b = root.querySelector(".fsb"); if (b) paint(b); }
+  d.addEventListener("fullscreenchange", sync);
+  d.addEventListener("webkitfullscreenchange", sync);
+  new MutationObserver(add).observe(root, {childList: true, subtree: true});
+  add();
+})();
+</script>
 </body>
 </html>
